@@ -1,0 +1,262 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix : <https://example.org/solar-system#> .
+@prefix swrl: <http://www.w3.org/2003/11/swrl#> .
+@prefix swrla: <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+swrla:isRuleEnabled a owl:AnnotationProperty .
+
+<https://example.org/solar-system> a owl:Ontology ;
+    rdfs:label "Солнечная система"@ru .
+
+:InferCoOrbitsSun a swrl:Imp ;
+    rdfs:label "InferCoOrbitsSun" ;
+    swrla:isRuleEnabled true ;
+    swrl:body ( [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 <urn:swrl:var#m> ;
+                swrl:argument2 <urn:swrl:var#p> ;
+                swrl:propertyPredicate :orbitsPrimary ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 <urn:swrl:var#p> ;
+                swrl:argument2 <urn:swrl:var#s> ;
+                swrl:propertyPredicate :orbitsSun ] ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 <urn:swrl:var#m> ;
+                swrl:argument2 <urn:swrl:var#s> ;
+                swrl:propertyPredicate :coOrbitsSun ] ) .
+
+:InferHasMoon a swrl:Imp ;
+    rdfs:label "InferHasMoon" ;
+    swrla:isRuleEnabled true ;
+    swrl:body ( [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 <urn:swrl:var#m> ;
+                swrl:argument2 <urn:swrl:var#p> ;
+                swrl:propertyPredicate :orbitsPrimary ] ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 <urn:swrl:var#p> ;
+                swrl:argument2 <urn:swrl:var#m> ;
+                swrl:propertyPredicate :hasMoon ] ) .
+
+:description a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "Краткое описание"@ru ;
+    rdfs:domain :CelestialBody ;
+    rdfs:range xsd:string .
+
+:name a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "Название"@ru ;
+    rdfs:domain :CelestialBody ;
+    rdfs:range xsd:string .
+
+:orbitalPeriodDays a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "Орбитальный период, сутки"@ru ;
+    rdfs:domain :Planet ;
+    rdfs:range xsd:decimal .
+
+:Ceres a owl:NamedIndividual,
+        :DwarfPlanet ;
+    rdfs:label "Церера"@ru ;
+    :description "Карликовая планета в главном поясе астероидов"^^xsd:string ;
+    :name "Церера"^^xsd:string ;
+    :orbitsSun :Sun .
+
+:Charon a owl:NamedIndividual,
+        :Moon ;
+    rdfs:label "Харон"@ru ;
+    :description "Крупнейший спутник Плутона"^^xsd:string ;
+    :name "Харон"^^xsd:string ;
+    :orbitsPrimary :Pluto .
+
+:Deimos a owl:NamedIndividual,
+        :Moon ;
+    rdfs:label "Деймос"@ru ;
+    :description "Внешний спутник Марса"^^xsd:string ;
+    :name "Деймос"^^xsd:string ;
+    :orbitsPrimary :Mars .
+
+:Encke a owl:NamedIndividual,
+        :Comet ;
+    rdfs:label "Комета Энке"@ru ;
+    :description "Периодическая комета 2P/Encke"^^xsd:string ;
+    :name "Комета Энке"^^xsd:string ;
+    :orbitsSun :Sun .
+
+:Eros a owl:NamedIndividual,
+        :Asteroid ;
+    rdfs:label "Эрос"@ru ;
+    :description "Околоземный астероид"^^xsd:string ;
+    :name "Эрос"^^xsd:string ;
+    :orbitsSun :Sun .
+
+:Halley a owl:NamedIndividual,
+        :Comet ;
+    rdfs:label "Комета Галлея"@ru ;
+    :description "Периодическая комета 1P/Halley"^^xsd:string ;
+    :name "Комета Галлея"^^xsd:string ;
+    :orbitsSun :Sun .
+
+:Jupiter a owl:NamedIndividual,
+        :Planet ;
+    rdfs:label "Юпитер"@ru ;
+    :description "Крупнейшая планета Солнечной системы"^^xsd:string ;
+    :name "Юпитер"^^xsd:string ;
+    :orbitalPeriodDays 4332.59 ;
+    :orbitsSun :Sun .
+
+:Luna a owl:NamedIndividual,
+        :Moon ;
+    rdfs:label "Луна"@ru ;
+    :description "Естественный спутник Земли"^^xsd:string ;
+    :name "Луна"^^xsd:string ;
+    :orbitsPrimary :Earth .
+
+:Mercury a owl:NamedIndividual,
+        :Planet ;
+    rdfs:label "Меркурий"@ru ;
+    :description "Ближайшая к Солнцу планета"^^xsd:string ;
+    :name "Меркурий"^^xsd:string ;
+    :orbitalPeriodDays 87.97 ;
+    :orbitsSun :Sun .
+
+:Neptune a owl:NamedIndividual,
+        :Planet ;
+    rdfs:label "Нептун"@ru ;
+    :description "Самая удалённая из восьми планет"^^xsd:string ;
+    :name "Нептун"^^xsd:string ;
+    :orbitalPeriodDays 60182.0 ;
+    :orbitsSun :Sun .
+
+:Phobos a owl:NamedIndividual,
+        :Moon ;
+    rdfs:label "Фобос"@ru ;
+    :description "Внутренний спутник Марса"^^xsd:string ;
+    :name "Фобос"^^xsd:string ;
+    :orbitsPrimary :Mars .
+
+:Saturn a owl:NamedIndividual,
+        :Planet ;
+    rdfs:label "Сатурн"@ru ;
+    :description "Газовый гигант с хорошо заметными кольцами"^^xsd:string ;
+    :name "Сатурн"^^xsd:string ;
+    :orbitalPeriodDays 10759.22 ;
+    :orbitsSun :Sun .
+
+:Uranus a owl:NamedIndividual,
+        :Planet ;
+    rdfs:label "Уран"@ru ;
+    :description "Ледяной гигант"^^xsd:string ;
+    :name "Уран"^^xsd:string ;
+    :orbitalPeriodDays 30688.5 ;
+    :orbitsSun :Sun .
+
+:Venus a owl:NamedIndividual,
+        :Planet ;
+    rdfs:label "Венера"@ru ;
+    :description "Планета земной группы с плотной атмосферой"^^xsd:string ;
+    :name "Венера"^^xsd:string ;
+    :orbitalPeriodDays 224.7 ;
+    :orbitsSun :Sun .
+
+:Vesta a owl:NamedIndividual,
+        :Asteroid ;
+    rdfs:label "Веста"@ru ;
+    :description "Астероид главного пояса"^^xsd:string ;
+    :name "Веста"^^xsd:string ;
+    :orbitsSun :Sun .
+
+:coOrbitsSun a owl:ObjectProperty ;
+    rdfs:label "движется вокруг Солнца вместе с основным телом"@ru ;
+    rdfs:domain :Moon ;
+    rdfs:range [ a owl:Class ;
+            owl:oneOf ( :Sun ) ] .
+
+:hasMoon a owl:ObjectProperty ;
+    rdfs:label "имеет спутник"@ru ;
+    rdfs:domain :CelestialBody ;
+    rdfs:range :Moon .
+
+:orbitsSun a owl:ObjectProperty ;
+    rdfs:label "обращается вокруг Солнца"@ru ;
+    rdfs:domain :CelestialBody ;
+    rdfs:range [ a owl:Class ;
+            owl:oneOf ( :Sun ) ] .
+
+:Earth a owl:NamedIndividual,
+        :Planet ;
+    rdfs:label "Земля"@ru ;
+    :description "Планета земной группы с естественным спутником Луной"^^xsd:string ;
+    :name "Земля"^^xsd:string ;
+    :orbitalPeriodDays 365.26 ;
+    :orbitsSun :Sun .
+
+:Pluto a owl:NamedIndividual,
+        :DwarfPlanet ;
+    rdfs:label "Плутон"@ru ;
+    :description "Карликовая планета за орбитой Нептуна"^^xsd:string ;
+    :name "Плутон"^^xsd:string ;
+    :orbitsSun :Sun .
+
+:orbitsPrimary a owl:ObjectProperty ;
+    rdfs:label "обращается вокруг основного тела"@ru ;
+    rdfs:domain :Moon ;
+    rdfs:range :CelestialBody .
+
+<urn:swrl:var#s> a swrl:Variable .
+
+:Mars a owl:NamedIndividual,
+        :Planet ;
+    rdfs:label "Марс"@ru ;
+    :description "Планета земной группы со спутниками Фобос и Деймос"^^xsd:string ;
+    :name "Марс"^^xsd:string ;
+    :orbitalPeriodDays 686.98 ;
+    :orbitsSun :Sun .
+
+:DwarfPlanet a owl:Class ;
+    rdfs:label "Карликовая планета"@ru ;
+    rdfs:subClassOf :CelestialBody ;
+    owl:disjointWith :Asteroid,
+        :Comet .
+
+<urn:swrl:var#m> a swrl:Variable .
+
+<urn:swrl:var#p> a swrl:Variable .
+
+:Asteroid a owl:Class ;
+    rdfs:label "Астероид"@ru ;
+    rdfs:subClassOf :CelestialBody ;
+    owl:disjointWith :Comet .
+
+:Comet a owl:Class ;
+    rdfs:label "Комета"@ru ;
+    rdfs:subClassOf :CelestialBody .
+
+:Moon a owl:Class ;
+    rdfs:label "Естественный спутник"@ru ;
+    rdfs:subClassOf :CelestialBody ;
+    owl:disjointWith :Asteroid,
+        :Comet,
+        :DwarfPlanet .
+
+:Planet a owl:Class ;
+    rdfs:label "Планета"@ru ;
+    rdfs:subClassOf :CelestialBody ;
+    owl:disjointWith :Asteroid,
+        :Comet,
+        :DwarfPlanet,
+        :Moon .
+
+:CelestialBody a owl:Class ;
+    rdfs:label "Небесное тело"@ru .
+
+:Sun a owl:NamedIndividual,
+        :CelestialBody ;
+    rdfs:label "Солнце"@ru ;
+    :description "Звезда в центре Солнечной системы"^^xsd:string ;
+    :name "Солнце"^^xsd:string .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( :Sun :Mercury :Venus :Earth :Mars :Jupiter :Saturn :Uranus :Neptune :Luna :Phobos :Deimos :Charon :Ceres :Pluto :Vesta :Eros :Halley :Encke ) .
+
